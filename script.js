@@ -1,7 +1,5 @@
-// Nomadiq Travel Destinations – script.js
-// - Mobile nav toggle
-// - Current year in footer
-// - Basic smooth scroll (respects reduced motion)
+// Nomadiq Travel Destinations
+// Mobile navigation, theme controls, scrolling, and form validation.
 
 (function () {
   const nav = document.querySelector('.primary-nav');
@@ -18,7 +16,7 @@
       toggle.setAttribute('aria-expanded', String(!expanded));
     });
 
-    // Close menu when a link is clicked (mobile)
+    // Close the mobile menu after a link click.
     menu.addEventListener('click', (e) => {
       const target = e.target;
       if (target && target.tagName === 'A') {
@@ -43,7 +41,7 @@
     yearEl.textContent = new Date().getFullYear();
   }
 
-  // Smooth scroll (reduced motion aware)
+  // Respect reduced-motion preferences.
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!prefersReduced) {
     document.querySelectorAll('a[href^="#"]').forEach((link) => {
@@ -126,7 +124,7 @@
     sections.forEach((sec) => io.observe(sec));
   }
 
-  // Simple form validation
+  // Validate the demo form locally.
   const form = document.querySelector('.contact-form');
   if (form) {
     const status = form.querySelector('#form-status');
@@ -142,7 +140,7 @@
 
       if (!name.value.trim()) { errors.push('Name is required.'); name.setAttribute('aria-invalid', 'true'); }
       if (!email.value.trim() || !emailRe.test(email.value)) { errors.push('Enter a valid email.'); email.setAttribute('aria-invalid', 'true'); }
-      if (!message.value.trim()) { errors.push('Please add a brief message.'); message.setAttribute('aria-invalid', 'true'); }
+      if (!message.value.trim()) { errors.push('Add a sample message.'); message.setAttribute('aria-invalid', 'true'); }
 
       if (errors.length) {
         if (status) { status.classList.remove('success'); status.textContent = errors.join(' '); }
@@ -151,8 +149,8 @@
         return;
       }
 
-      // Simulate submit success
-      if (status) { status.classList.add('success'); status.textContent = 'Thanks! We\'ll be in touch shortly.'; }
+      // No message is sent.
+      if (status) { status.classList.add('success'); status.textContent = 'Form checked. This demo did not send a message.'; }
       form.reset();
     });
   }
