@@ -1,69 +1,28 @@
 # Nomadiq Travel Destinations
 
-A student demo website themed around eco-friendly travel. Built for the University of Texas at Dallas Global Career Accelerator Program as a front-end practice project.
+A travel-site demo for the UT Dallas Global Career Accelerator, in partnership with Podium Education. Built with HTML, CSS, and JavaScript to practice responsive layouts, theme controls, and accessible forms.
 
-- Program: The UT Dallas Global Career Accelerator (in partnership with Podium Education)
-  - Learn more: https://www.podium.utdallas.edu/
+The destinations are sample content. The contact form validates fields in the browser; it does not send messages or book trips.
 
-This project showcases modern, accessible, and responsive web design without external JS frameworks. It emphasizes sustainability, dark mode, a11y, and clean UX.
+## Preview
 
-## Features
+Open `index.html`. There is no build step. Images load from external URLs, so they need a network connection.
 
-- Dark mode with accessible theme toggle, system preference detection, and persistence
-- Responsive layout (mobile-first) with breakpoints at 600px and 1024px
-- Semantic HTML5, ARIA attributes, and robust focus-visible styles
-- SVG icon system (leaf brand mark, sun/moon toggle, card icons, arrow-up)
-- Enhanced navigation UX: animated underline for hover/active and scroll-based active link
-- Mobile nav: toggle button, closes on link click, and Escape-to-close
-- Contact form with accessible client-side validation and live status messaging
-- Back-to-top button with reduced-motion support
-- Performance-friendly: no frameworks, minimal dependencies
-- Eco-themed color system and typography via CSS variables
+| File | Contents |
+| --- | --- |
+| `index.html` | Page markup and SVG icons |
+| `styles.css` | Layout, colors, typography, and themes |
+| `script.js` | Navigation, theme selection, scrolling, and form validation |
+| `Assets/Favicon.png` | Browser and touch icon |
 
-## Getting Started
+## Controls and customization
 
-1. Clone or download this repository
-2. Open `index.html` in your browser
+The theme toggle follows the system preference until a visitor chooses a theme. That choice persists in browser storage. The mobile menu closes after a link click or Escape. Focus indicators, form status messages, and reduced-motion handling support keyboard and screen-reader use.
 
-No build steps required. All assets are local and CDN-hosted images are embedded by URL.
+Change `--hero-image` in `styles.css` to replace the hero image. Edit variables in `:root` and `html[data-theme="dark"]` for colors. Add SVG symbols in `index.html` and reference them with `<use href="#icon-id">`.
 
-## Project Structure
+## Credits and use
 
-```
-/ (root)
-├─ index.html        # Main page markup + inline SVG sprite
-├─ styles.css        # CSS variables, layout, theming, and components
-├─ script.js         # Nav toggle, theme toggle, smooth scroll, validation, back-to-top
-├─ Assets/
-│  └─ Favicon.png    # App icon used for favicon and touch icon
-└─ readme.md         # This file
-```
+[UT Dallas Global Career Accelerator](https://www.podium.utdallas.edu/). Demo images are from Unsplash.
 
-## Accessibility
-
-- Honors `prefers-reduced-motion`
-- Keyboard accessible: focus-visible outlines and Escape-to-close on mobile menu
-- Sufficient color contrast in light and dark themes (WCAG-focused)
-- Inline SVG icons include `aria-hidden="true"` and accessible labels where needed
-- Form includes `aria-live` region for validation feedback and `aria-invalid` updates
-
-## Customization
-
-- Hero overlay image: controlled via the CSS var `--hero-image` in `styles.css`
-- Color system: adjust CSS variables in `:root` and `html[data-theme="dark"]`
-- Icons: extend the SVG sprite in `index.html` and reference with `<use href="#icon-id">`
-
-## Attributions
-
-- University of Texas at Dallas — Global Career Accelerator (Podium Education)
-  - https://www.podium.utdallas.edu/
-- Images via Unsplash (for demo purposes)
-
-## License / Use
-
-This is an educational, non-commercial student project created as a demo. Feel free to reuse for learning purposes with attribution. Replace images and text before any public or commercial deployment.
-
-## Notes
-
-- No backend is included. The contact form demonstrates client-side validation only.
-- If you deploy, ensure all external image URLs are allowed by your hosting provider and consider local assets for reliability.
+This is an educational, noncommercial student project. Reuse for learning with attribution. Replace images and text before public or commercial deployment, and check the rights and availability of external assets.
