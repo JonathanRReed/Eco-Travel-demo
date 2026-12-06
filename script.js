@@ -35,13 +35,11 @@
     });
   }
 
-  // Current year in footer
   const yearEl = document.getElementById('year');
   if (yearEl) {
     yearEl.textContent = new Date().getFullYear();
   }
 
-  // Respect reduced-motion preferences.
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!prefersReduced) {
     document.querySelectorAll('a[href^="#"]').forEach((link) => {
@@ -58,7 +56,6 @@
     });
   }
 
-  // Theme handling
   const mediaDark = window.matchMedia('(prefers-color-scheme: dark)');
   const getStoredTheme = () => localStorage.getItem('theme');
   const setStoredTheme = (t) => localStorage.setItem('theme', t);
@@ -155,7 +152,6 @@
     });
   }
 
-  // Back-to-top button
   const backToTop = document.getElementById('back-to-top');
   if (backToTop) {
     const onScroll = () => {
